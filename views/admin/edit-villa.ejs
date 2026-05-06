@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('../partials/head') %>
+  <title>Edit Villa | SRLiving Admin</title>
+</head>
+<body>
+  <%- include('../partials/navbar-admin') %>
+  
+  <div class="container mt-4">
+    <h2>Edit Villa</h2>
+    
+    <form action="/admin/manage-villas/edit/<%= villa.id %>" method="post">
+      <div class="mb-3">
+        <label>Nama Villa</label>
+        <input type="text" class="form-control" name="name" value="<%= villa.name %>" required>
+      </div>
+      <div class="mb-3">
+        <label>Lokasi</label>
+        <input type="text" class="form-control" name="location" value="<%= villa.location %>" required>
+      </div>
+      <div class="mb-3">
+        <label>Harga (Rp)</label>
+        <input type="number" class="form-control" name="price" value="<%= villa.price %>" required>
+      </div>
+      <div class="mb-3">
+        <label>Deskripsi</label>
+        <textarea class="form-control" name="description"><%= villa.description %></textarea>
+      </div>
+      <div class="mb-3">
+        <label>URL Gambar</label>
+        <input type="text" class="form-control" name="image_url" value="<%= villa.image_url %>">
+      </div>
+      <div class="mt-3">
+        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+        <a href="/admin/manage-villas" class="btn btn-secondary">Batal</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

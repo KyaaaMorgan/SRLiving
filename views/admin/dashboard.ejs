@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('../partials/head') %>
+  <title>Dashboard Admin | SRLiving</title>
+</head>
+<body>
+  <%- include('../partials/navbar-admin') %>
+  <div class="container mt-5">
+    <h1>Selamat Datang, <%= admin.name %>!</h1>
+    <p>Ini adalah dashboard admin SRLiving.</p>
+    <a href="/admin/logout" class="btn btn-danger">Logout</a>
+  </div>
+</body>
+</html>

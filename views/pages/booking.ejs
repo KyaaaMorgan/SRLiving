@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('../partials/head') %>
+  <title>Pemesanan Villa | SRLiving</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    .booking-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 80vh;
+    }
+
+    .booking-card {
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      max-width: 800px;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .booking-image {
+      flex: 1;
+      min-width: 300px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .booking-details {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .booking-details h2 {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .booking-details p {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .booking-details form .form-control {
+      margin-bottom: 15px;
+    }
+
+    .booking-details button {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <%- include('../partials/usr_navbar') %>
+  
+  <div class="container mt-4 booking-container">
+    <div class="booking-card">
+      <div class="booking-image" style="background-image: url('<%= villa.image_url %>');"></div>
+      <div class="container mt-4">
+        <h2>Booking Villa: <%= villa.name %></h2>
+        <div class="row">
+          <div class="col-md-6">
+            <img src="<%= villa.image_url %>" class="img-fluid" alt="<%= villa.name %>">
+          </div>
+          <div class="col-md-6">
+            <form action="/booking/confirm" method="post">
+              <input type="hidden" name="villa_id" value="<%= villa.id %>">
+              <div class="mb-3">
+                <label>Nama Pemesan</label>
+                <input type="text" class="form-control" name="customer_name" required>
+              </div>
+              <div class="mb-3">
+                <label>Email</label>
+                <input type="email" class="form-control" name="email" required>
+              </div>
+              <div class="mb-3">
+                <label>Tanggal Check-in</label>
+                <input type="date" class="form-control" name="checkin_date" id="checkin" required>
+              </div>
+              <div class="mb-3">
+                <label>Tanggal Check-out</label>
+                <input type="date" class="form-control" name="checkout_date" id="checkout" required>
+              </div>
+              <div class="mb-3">
+                <label>Total Harga</label>
+                <input type="text" class="form-control" id="total_price" readonly>
+              </div>
+              <button type="submit" class="btn btn-primary">Pesan Sekarang</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <script>
+        document.addEventListener("DOMContentLoaded", function() {
+          const checkin = document.getElementById("checkin");
+          const checkout = document.getElementById("checkout");
+          const totalPriceInput = document.getElementById("total_price");
+          const villaPrice = <%= villa.price %>; // Harga villa per malam
+      
+          function updateTotalPrice() {
+            const checkinDate = new Date(checkin.value);
+            const checkoutDate = new Date(checkout.value);
+      
+            if (checkinDate && checkoutDate && checkinDate < checkoutDate) {
+              const difference = Math.ceil((checkoutDate - checkinDate) / (1000 * 60 * 60 * 24));
+              const totalPrice = difference * villaPrice;
+              totalPriceInput.value = `Rp ${totalPrice.toLocaleString()}`;
+            } else {
+              totalPriceInput.value = "Rp 0";
+            }
+          }
+      
+          checkin.addEventListener("change", updateTotalPrice);
+          checkout.addEventListener("change", updateTotalPrice);
+        });
+      </script>
+      
+</body>
+</html>

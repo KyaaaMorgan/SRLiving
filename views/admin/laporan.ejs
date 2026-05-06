@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('../partials/head') %>
+  <title>Laporan Admin | SRLiving</title>
+</head>
+<body>
+  <%- include('../partials/navbar-admin') %>
+
+  <div class="container mt-4">
+    <h1>Laporan Bulanan Pemesanan</h1>
+
+    <!-- Form Filter -->
+    <form method="GET" action="/admin/laporan" class="form-inline mb-3">
+      <label for="filter" class="mr-2">Filter:</label>
+      <select name="filter" id="filter" class="form-control mr-2" onchange="this.form.submit()">
+        <option value="minggu" <%= filter === 'minggu' ? 'selected' : '' %>>Minggu Ini</option>
+        <option value="bulan" <%= filter === 'bulan' ? 'selected' : '' %>>Bulan Ini</option>
+        <option value="tahun" <%= filter === 'tahun' ? 'selected' : '' %>>Tahun Ini</option>
+      </select>
+    </form>
+
+    <!-- Tombol Export -->
+    <a href="/admin/laporan/export?filter=<%= filter %>" class="btn btn-success mb-3">Unduh Excel</a>
+
+    <!-- Tabel Laporan -->
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama User</th>
+          <th>Villa</th>
+          <th>Check-In</th>
+          <th>Check-Out</th>
+          <th>Status</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% bookings.forEach((booking, i) => { %>
+          <tr>
+            <td><%= i + 1 %></td>
+            <td><%= booking.nama_user %></td>
+            <td><%= booking.nama_villa %></td>
+            <td><%= booking.check_in_date %></td>
+            <td><%= booking.check_out_date %></td>
+            <td><%= booking.status %></td>
+            <td>Rp <%= Number(booking.total_price).toLocaleString() %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

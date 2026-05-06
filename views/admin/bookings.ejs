@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('../partials/head') %>
+  <title>Pemesanan Admin | SRLiving</title>
+</head>
+<body>
+  <%- include('../partials/navbar-admin') %>
+  
+
+<div class="container mt-5">
+  <h2>Manajemen Pemesanan</h2>
+
+  <table class="table table-bordered mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Nama Pemesan</th>
+        <th>Villa</th>
+        <th>Check-in</th>
+        <th>Check-out</th>
+        <th>Status</th>
+        <th>Metode Pembayaran</th>
+        <th>Total</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% bookings.forEach((booking, index) => { %>
+        <tr>
+          <td><%= index + 1 %></td>
+          <td><%= booking.nama_user %></td>
+          <td><%= booking.nama_villa %></td>
+          <td><%= booking.check_in_date %></td>
+          <td><%= booking.check_out_date %></td>
+          <td><%= booking.status %></td>
+          <td><%= booking.payment_method %></td>
+          <td>Rp <%= booking.total_price.toLocaleString() %></td>
+          <td>
+            <form action="/admin/bookings/<%= booking.id %>/update-status" method="POST" class="d-flex">
+              <select name="status" class="form-select me-2">
+                <option value="Menunggu Pembayaran" <%= booking.status === 'Menunggu Pembayaran' ? 'selected' : '' %>>Menunggu</option>
+                <option value="Dibayar" <%= booking.status === 'Dibayar' ? 'selected' : '' %>>Dibayar</option>
+                <option value="Selesai" <%= booking.status === 'Selesai' ? 'selected' : '' %>>Selesai</option>
+                <option value="Dibatalkan" <%= booking.status === 'Dibatalkan' ? 'selected' : '' %>>Dibatalkan</option>
+              </select>
+              <button type="submit" class="btn btn-primary btn-sm">Update</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+
+
+</body>
+</html>

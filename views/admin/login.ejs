@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('../partials/head') %>
+  <title>Login Admin | SRLiving</title>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login Admin SRLiving</h2>
+    <form action="/admin/login" method="POST">
+      <div>
+        <label>Username</label>
+        <input type="text" name="username" required>
+      </div>
+      <div>
+        <label>Password</label>
+        <input type="password" name="password" required>
+      </div>
+      <button type="submit">Login</button>
+    </form>
+
+    <% if (success_msg) { %>
+      <div class="alert alert-success"><%= success_msg %></div>
+    <% } %>
+    <% if (error_msg) { %>
+      <div class="alert alert-danger"><%= error_msg %></div>
+    <% } %>
+  </div>
+</body>
+</html>

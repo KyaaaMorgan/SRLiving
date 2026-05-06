@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('../partials/head') %>
+  <title>Manajemen Villa | SRLiving Admin</title>
+</head>
+<body>
+  <%- include('../partials/navbar-admin') %>
+  
+  <div class="container mt-4">
+    <h2>Manajemen Villa</h2>
+    <a href="#addVillaModal" class="btn btn-primary" data-bs-toggle="modal">Tambah Villa</a>
+    
+    <table class="table mt-3">
+      <thead>
+        <tr>
+          <th>Nama</th>
+          <th>Lokasi</th>
+          <th>Harga</th>
+          <th>Opsi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% villas.forEach(villa => { %>
+          <tr>
+            <td><%= villa.name %></td>
+            <td><%= villa.location %></td>
+            <td>Rp <%= villa.price %></td>
+            <td>
+              <a href="/admin/manage-villas/edit/<%= villa.id %>" class="btn btn-warning btn-sm">Edit</a>
+              <form action="/admin/manage-villas/delete/<%= villa.id %>" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal Tambah Villa -->
+  <div class="modal fade" id="addVillaModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form action="/admin/manage-villas/add" method="post">
+          <div class="modal-header">
+            <h5 class="modal-title">Tambah Villa</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label>Nama Villa</label>
+              <input type="text" class="form-control" name="name" required>
+            </div>
+            <div class="mb-3">
+              <label>Lokasi</label>
+              <input type="text" class="form-control" name="location" required>
+            </div>
+            <div class="mb-3">
+              <label>Harga (Rp)</label>
+              <input type="number" class="form-control" name="price" required>
+            </div>
+            <div class="mb-3">
+              <label>Deskripsi</label>
+              <textarea class="form-control" name="description"></textarea>
+            </div>
+            <div class="mb-3">
+              <label>URL Gambar</label>
+              <input type="text" class="form-control" name="image_url" placeholder="https://via.placeholder.com/300x200">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('../partials/head') %>
+  <title>Profil Saya | SRLiving</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background-color: #f4f7fc;
+      font-family: 'Segoe UI', sans-serif;
+    }
+  
+    .profile-container {
+      max-width: 850px;
+      margin: 50px auto;
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+  
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #007bff;
+      margin-right: 15px;
+    }
+  
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  
+    .nav-tabs .nav-link {
+      font-weight: 600;
+      color: #007bff;
+    }
+  
+    .nav-tabs .nav-link.active {
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+    }
+  
+    .dropdown-menu {
+      z-index: 9999;
+      display: none;
+      position: absolute;
+      right: 0;
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 10px;
+      min-width: 180px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+  
+    .dropdown-menu.show {
+      display: block !important;
+    }
+  
+    @media (max-width: 768px) {
+      .d-flex.align-items-center.justify-content-between {
+        flex-direction: column;
+        align-items: flex-start !important;
+        text-align: center;
+      }
+  
+      .profile-avatar {
+        margin-bottom: 15px;
+      }
+  
+      .nav-tabs {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+  
+      .tab-content {
+        font-size: 14px;
+      }
+    }
+  
+    @media (max-width: 576px) {
+      .profile-container {
+        padding: 15px;
+        margin: 20px auto;
+      }
+  
+      .dropdown-menu {
+        right: auto;
+        left: 0;
+      }
+    }
+  </style>
+  
+</head>
+<body>
+  <%- include('../partials/usr_navbar') %>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <div class="profile-container">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div class="d-flex align-items-center">
+        <form action="/profile/change-avatar" method="post" enctype="multipart/form-data">
+          <div class="profile-avatar">
+            <img src="<%= user.avatar_url ? user.avatar_url : '/images/user-avatar.png' %>" alt="User Avatar">
+          </div>
+          <input type="file" name="avatar" accept="image/*" style="display: none;" id="uploadAvatar">
+          <button type="button" class="btn btn-primary mt-2" onclick="document.getElementById('uploadAvatar').click()">🖼️ Ganti Avatar</button>
+        </form>
+      </div>
+
+      <div>
+        <h3><%= user.name %></h3>
+        
+      </div>
+
+      <!-- Dropdown Pengaturan (Tanpa Bootstrap) -->
+<div class="dropdown position-relative">
+  <button class="btn btn-primary" type="button" id="profileDropdownToggle">
+    ⚙️ Pengaturan
+  </button>
+  <ul class="dropdown-menu position-absolute end-0 mt-2 d-none" id="profileDropdownMenu">
+    <li><a class="dropdown-item" href="#" id="editProfileButton">Edit Profil</a></li>
+    <li><a class="dropdown-item" href="#" id="changePasswordButton">Ganti Password</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="/logout">Keluar</a></li>
+  </ul>
+</div>
+    </div>
+<ul class="nav nav-tabs mt-4" id="profileTabs" role="tablist">
+      <li class="nav-item">
+        <a class="nav-link active" id="data-tab" data-bs-toggle="tab" href="#data" role="tab">Data Diri</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="ticket-tab" data-bs-toggle="tab" href="#ticket" role="tab">Tiket Aktif</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="history-tab" data-bs-toggle="tab" href="#history" role="tab">Riwayat Pemesanan</a>
+      </li>
+    </ul>
+
+    <div class="tab-content mt-3">
+      <div class="tab-pane fade show active" id="data" role="tabpanel">
+        <p><strong>Nama:</strong> <%= user.name %></p>
+        <p><strong>Email:</strong> <%= user.email %></p>
+      </div>
+      <div class="tab-pane fade" id="ticket" role="tabpanel">
+        <% if (tickets.length > 0) { %>
+          <ul>
+            <% tickets.forEach(ticket => { %>
+              <li><%= ticket.villa_name %> - Check-in: <%= ticket.check_in_date %> - Check-out: <%= ticket.check_out_date %></li>
+            <% }) %>
+          </ul>
+        <% } else { %>
+          <p class="text-muted">Tidak ada tiket aktif.</p>
+        <% } %>
+      </div>
+      <div class="tab-pane fade" id="history" role="tabpanel">
+        <h4>Histori Pemesanan</h4>
+        <% if (history.length > 0) { %>
+          <ul>
+            <% history.forEach(item => { %>
+              <li><%= item.villa_name %> - Check-in: <%= item.check_in_date %> - Check-out: <%= item.check_out_date %></li>
+            <% }) %>
+          </ul>
+        <% } else { %>
+          <p class="text-muted">Belum ada histori pemesanan.</p>
+        <% } %>
+      </div>
+    </div>
+  </div>
+    <!-- Modal Edit Profil -->
+    <div class="modal fade" id="editProfileModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Edit Profil</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <form action="/profile/edit" method="post">
+            <div class="modal-body">
+              <div class="mb-3">
+                <label for="name" class="form-label">Nama</label>
+                <input type="text" class="form-control" name="name" value="<%= user.name %>" required>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" name="email" value="<%= user.email %>" required>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+              <button type="submit" class="btn btn-primary">Simpan</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Ganti Password -->
+    <div class="modal fade" id="changePasswordModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Ganti Password</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <form action="/profile/change-password" method="post">
+            <div class="modal-body">
+              <div class="mb-3">
+                <label>Password Baru</label>
+                <input type="password" class="form-control" name="new_password" required>
+              </div>
+              <div class="mb-3">
+                <label>Konfirmasi Password Baru</label>
+                <input type="password" class="form-control" name="confirm_password" required>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+              <button type="submit" class="btn btn-primary">Simpan</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // Toggle Dropdown Pengaturan
+    const dropdownToggle = document.getElementById("profileDropdownToggle");
+    const dropdownMenu = document.getElementById("profileDropdownMenu");
+
+    dropdownToggle.addEventListener("click", function() {
+      dropdownMenu.classList.toggle("show");
+    });
+
+    // Tutup dropdown saat klik di luar
+    document.addEventListener("click", function(event) {
+      if (!dropdownToggle.contains(event.target) && !dropdownMenu.contains(event.target)) {
+        dropdownMenu.classList.add("d-none");
+      }
+    });
+
+    // Modal Edit Profil
+    document.getElementById("editProfileButton").addEventListener("click", function() {
+      var editModal = new bootstrap.Modal(document.getElementById("editProfileModal"));
+      editModal.show();
+    });
+
+    // Modal Ganti Password
+    document.getElementById("changePasswordButton").addEventListener("click", function() {
+      var changeModal = new bootstrap.Modal(document.getElementById("changePasswordModal"));
+      changeModal.show();
+    });
+  });
+</script>
+</body>
+</html>

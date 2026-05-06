@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('../partials/head') %>
+  <title>Check-In | SRLiving</title>
+</head>
+<body>
+  <%- include('../partials/navbar-admin') %>
+
+  <div class="container mt-5">
+    <h2 class="mb-4">Manajemen Check-In / Check-Out</h2>
+  
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Nama Pemesan</th>
+          <th>Villa</th>
+          <th>Tanggal Check-In</th>
+          <th>Tanggal Check-Out</th>
+          <th>Status</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% bookings.forEach(booking => { %>
+          <tr>
+            <td><%= booking.nama_user %></td>
+            <td><%= booking.nama_villa %></td>
+            <td><%= booking.check_in_date.toISOString().split('T')[0] %></td>
+            <td><%= booking.check_out_date.toISOString().split('T')[0] %></td>
+            <td><%= booking.status %></td>
+            <td>
+              <% if (booking.status === 'Belum Check-In') { %>
+                <form method="POST" action="/admin/bookings/<%= booking.id %>/checkin" class="d-inline">
+                  <button class="btn btn-success btn-sm">Check-In</button>
+                </form>
+              <% } else if (booking.status === 'Check-In') { %>
+                <form method="POST" action="/admin/bookings/<%= booking.id %>/checkout" class="d-inline">
+                  <button class="btn btn-warning btn-sm">Check-Out</button>
+                </form>
+              <% } else { %>
+                <span class="badge bg-secondary">Selesai</span>
+              <% } %>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+
+  
+</body>
+</html>
